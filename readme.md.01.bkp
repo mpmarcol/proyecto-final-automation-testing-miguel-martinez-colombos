@@ -1,0 +1,32 @@
+# Proyecto Final - Framework de Automatización de Pruebas
+
+https://github.com/mpmarcol/proyecto-final-automation-testing-miguel-martinez-colombos
+
+## 1. Propósito del Proyecto
+Framework de automatización de pruebas desarrollado en Python para validar de forma consistente e independiente los flujos críticos de interfaz web (UI) sobre **[SauceDemo / sitio elegido]** y servicios REST (API) sobre **[JSONPlaceholder / ReqRes / API elegida]**, aplicando el patrón **Page Object Model (POM)**, manejo externo de datos y generación de reportes visuales con evidencias.
+
+## 2. Tecnologías Utilizadas
+* **Lenguaje:** Python 3.12
+* **Framework de Testing:** Pytest
+* **Automatización UI:** Selenium WebDriver
+* **Automatización API:** Requests
+* **Reportes HTML:** pytest-html
+* **Control de Versiones:** Git y GitHub
+* **CI/CD (Opcional):** GitHub Actions
+
+## 3. Estructura del Proyecto
+```text
+proyecto-final-automation-testing-[nombre-apellido]/
+├── .github/workflows/       # Pipeline de CI/CD con GitHub Actions (opcional)
+├── datos/                   # Archivos de datos externos (CSV, JSON) para parametrización
+├── logs/                    # Archivos de registro cronológico (suite.log)
+├── pages/                   # Clases del patrón Page Object Model (selectores y acciones)
+├── reports/                 # Reportes HTML generados y capturas de pantalla en fallos
+│   └── screens/             # Screenshots automáticos de pruebas UI fallidas
+├── tests/                   # Casos de prueba automatizados de UI
+│   └── conftest.py          # Fixtures compartidas (WebDriver) y hooks de captura
+├── tests_api/               # Casos de prueba automatizados de API (GET, POST, DELETE)
+├── utils/                   # Funciones auxiliares (lectura de datos, logger)
+├── pytest.ini               # Configuración global de Pytest, markers y opciones de reporte
+├── requirements.txt         # Dependencias del proyecto
+└── README.md                # Documentación del proyecto

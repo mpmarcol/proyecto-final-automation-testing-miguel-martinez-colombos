@@ -1,0 +1,7 @@
+# Contenido de reports
+reports/*
+!reports/.gitkeep
+
+# Contenido de logs
+logs/*
+!logs/.gitkeep
