@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+
 class InventoryPage:
     _TITLE = (By.CLASS_NAME, "title")
     _PRODUCTS = (By.CLASS_NAME, "inventory_item")
@@ -23,7 +24,14 @@ class InventoryPage:
         return self.driver.find_elements(*self._PRODUCTS)
 
     def agregar_primer_producto(self):
-        primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)
+        """para agregar el primer producto disponible al carrito"""
+        primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)[0]
+        primer_boton.click()
+        return self
+
+    def agregar_primer_producto(self):
+        """para agregar el primer producto disponible al carrito"""
+        primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)[0]
         primer_boton.click()
         return self
 
@@ -37,15 +45,25 @@ class InventoryPage:
     def ir_al_carrito(self):
         self.driver.find_element(*self._CART_LINK).click()
         from pages.cart_page import CartPage
+
         return CartPage(self.driver)
 
     def hacer_logout(self):
         self.driver.find_element(*self._MENU_BUTTON).click()
-        logout_link = self.wait.until(
-            EC.element_to_be_clickable(self._LOGOUT_LINK)
-        )
+        logout_link = self.wait.until(EC.element_to_be_clickable(self._LOGOUT_LINK))
         logout_link.click()
         from pages.login_page import LoginPage
+
         return LoginPage(self.driver)
-        
-        
+
+    def agregar_producto_por_nombre(self, nombre_producto: str):
+        """Busca un producto por su nombre visible y hace clic en Add to cart"""
+        productos = self.driver.find_elements(*self._PRODUCTS)
+        for item in productos:
+            nombre = item.find_element(By.CLASS_NAME, "inventory_item_name").text
+            if nombre == nombre_producto:
+                item.find_element(
+                    By.CSS_SELECTOR, "button[data-test*='add-to-cart']"
+                ).click()
+                return self
+        raise ValueError(f"No se encontró el producto: {nombre_producto}")

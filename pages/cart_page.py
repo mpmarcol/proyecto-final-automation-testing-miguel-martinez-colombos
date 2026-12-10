@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+
 class CartPage:
     _CART_ITEMS = (By.CLASS_NAME, "cart_item")
     _ITEM_NAMES = (By.CLASS_NAME, "inventory_item_name")
@@ -19,16 +20,21 @@ class CartPage:
         return self.driver.find_elements(*self._CART_ITEMS)
 
     def obtener_nombres_productos(self):
-        elementos_nombre = self.driver.find_elements(*self._ITEM_NAMES)
+        """para obtener los nombres de todos los productos en el carrito"""
+        # elementos_nombre = self.driver.find_elements(*self._ITEM_NAMES)
+
+        elementos_nombre = self.wait.until(
+            EC.visibility_of_all_elements_located(self._ITEM_NAMES)
+        )
         return [elemento.text for elemento in elementos_nombre]
 
     def continuar_comprando(self):
         self.driver.find_element(*self._CONTINUE_SHOPPING).click()
         from pages.inventory_page import InventoryPage
+
         return InventoryPage(self.driver)
 
     def proceder_checkout(self):
         self.driver.find_element(*self._CHECKOUT_BUTTON).click()
         # Podés devolver CheckoutPage(self.driver) si la implementás
         return self
-        
