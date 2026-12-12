@@ -40,3 +40,8 @@ proyecto-final-automation-testing-[nombre-apellido]/
 ├── pytest.ini                  # Configuración de marcadores y generación de reportes
 ├── requirements.txt            # Listado de dependencias del proyecto
 └── README.md                   # Documentación del proyecto
+
+
+## 4. Utilización de IA
+Para el presente proyecto se utilizan herramientas de desarrollo por medio de inteligencia artificial, particularmente para la generación de este documento "readme.md", y para correcciones de errores que aparecieron en los tests.
+
